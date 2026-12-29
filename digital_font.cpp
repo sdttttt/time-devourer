@@ -1,5 +1,7 @@
 
+#include <windows.h>
 #include <gdiplus.h>
+#include <algorithm>
 #include <array>
 #include "gdi_obj.h"
 #include "digital_font.h"

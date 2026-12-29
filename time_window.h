@@ -1,6 +1,8 @@
 #pragma once
 
 #include <chrono>
+#include <cstdlib>
+#include <windows.h>
 
 
 // 时间显示窗口类

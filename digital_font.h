@@ -1,4 +1,6 @@
 #pragma once
+#include <windows.h>
+#include <string_view>
 
 
 namespace DigitalFont {

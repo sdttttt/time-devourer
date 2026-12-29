@@ -1,6 +1,9 @@
 
 #include "date.h"
 
+#include <ctime>
+#include <cwchar>
+
 namespace Date {
     namespace {
         inline struct tm currTM() {
@@ -39,31 +42,21 @@ namespace Date {
         return std::chrono::seconds(tm.tm_sec);
     }
 
-#ifdef _DEBUG
-    // 调试模式下强制锁在2分钟后提醒
-    std::chrono::seconds NextHourDistance() {
-        struct tm tm = currTM();
-
-        const auto now = std::chrono::system_clock::from_time_t(mktime(&tm));
-
-        tm.tm_min += 2;
-        tm.tm_sec = 0;
-
-        const auto next_hour = std::chrono::system_clock::from_time_t(mktime(&tm));
-
-        return std::chrono::duration_cast<std::chrono::seconds>(next_hour - now);
-    }
-#endif
-
     // 和下一个整点的距离:秒
     std::chrono::seconds NextHourDistance() {
         struct tm tm = currTM();
 
         const auto now = std::chrono::system_clock::from_time_t(mktime(&tm));
 
+#ifdef _DEBUG
+        // 调试模式下强制锁在2分钟后提醒
+        tm.tm_min += 2;
+        tm.tm_sec = 0;
+#else
         tm.tm_hour++;
         tm.tm_min = 0;
         tm.tm_sec = 0;
+#endif
 
         const auto next_hour = std::chrono::system_clock::from_time_t(mktime(&tm));
 

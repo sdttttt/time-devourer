@@ -1,5 +1,7 @@
 #pragma once
 #include <chrono>
+#include <cstddef>
+#include <string>
 
 namespace Date {
     constexpr auto TIME_FORMAT = L"%H:%M:%S";
