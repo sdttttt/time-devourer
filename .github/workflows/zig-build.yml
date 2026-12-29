@@ -13,10 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Zig
-        uses: mlugg/setup-zig@v2
-        with:
-          version: 0.17.0
+      - name: Setup mise
+        uses: jdx/mise-action@v5
 
       # 默认构建（ReleaseSmall），产出 bin/time-devourer.exe
       - name: Build

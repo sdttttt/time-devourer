@@ -7,14 +7,17 @@
 
 ### 工具链
 
-- Zig 0.17.0（`zig build` 完成编译、链接与资源编译）
+- [mise](https://mise.jdx.dev/) 管理 Zig 0.17.0（见 `mise.toml`，`zig build` 完成编译、链接与资源编译）
 
 ### 构建
 
 ```sh
-zig build                    # 正式版（ReleaseSmall），输出 bin/time-devourer.exe
-zig build -Doptimize=Debug   # 调试版（定义 _DEBUG）
+mise install                              # 按 mise.toml 安装 Zig 0.17.0
+mise exec -- zig build                    # 正式版（ReleaseSmall），输出 bin/time-devourer.exe
+mise exec -- zig build -Doptimize=Debug   # 调试版（定义 _DEBUG）
 ```
+
+本机已通过 mise 安装 Zig 时，也可直接运行 `zig build`（`mise exec -- zig version` 应为 `0.17.0`）。
 
 ### Shotsnap
 <img width="513" height="184" alt="圖片" src="https://github.com/user-attachments/assets/cb252d64-d6b8-45e0-9171-055de8e261a9" />
