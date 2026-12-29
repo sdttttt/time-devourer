@@ -1,0 +1,34 @@
+name: Zig Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.0
+
+      # 默认构建（ReleaseSmall），产出 bin/time-devourer.exe
+      - name: Build
+        run: zig build
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: time-devourer-windows-x86_64
+          path: bin/time-devourer.exe
+          if-no-files-found: error
+
+      # 上传完成后验证 Debug 构建也能编过，不影响上面的正式产物
+      - name: Verify Debug build
+        run: zig build -Doptimize=Debug
