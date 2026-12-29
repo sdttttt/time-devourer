@@ -33,6 +33,7 @@ static LRESULT CALLBACK testWndProc(
         }
 
         case WM_TIMER: {
+            break;
         }
 
         case WM_CLOSE: {
@@ -80,7 +81,8 @@ static void registerTestClass(_In_ HINSTANCE hInstance) {
 /// <param name="nCmdShow">窗口显示方式的标志。</param>
 /// <returns>如果成功则返回 0，失败则返回 1。</returns>
 int CreateTestClassAndWindow(_In_ HINSTANCE hInstance, _In_ int nCmdShow) {
-    WNDCLASSEX setting_wcex = {sizeof(WNDCLASSEX)};
+    WNDCLASSEX setting_wcex = {};
+    setting_wcex.cbSize = sizeof(WNDCLASSEX);
     if (FALSE == GetClassInfoEx(hInstance, TEST_CLASS_NAME, &setting_wcex)) {
         registerTestClass(hInstance);
     }

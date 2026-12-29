@@ -9,6 +9,9 @@ int WINAPI WinMain(
     _In_ LPSTR lpCmdLine,
     _In_ int nCmdShow
 ) {
+    (void)hPrevInstance;
+    (void)lpCmdLine;
+
     const auto ret = CreateTimeClassAndWindow(hInstance, nCmdShow);
     if (ret > 0) {
         return ret;

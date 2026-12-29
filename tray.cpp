@@ -1,5 +1,6 @@
 #include <windows.h>
 #include <string>
+#include <wchar.h>
 
 
 #include "resource.h"
@@ -13,12 +14,14 @@ namespace Tray
     {
         HICON h_icon = LoadIcon(GetModuleHandle(NULL), MAKEINTRESOURCE(IDI_ICON));
 
+        nid = {};
         nid.cbSize = sizeof(NOTIFYICONDATA);
         nid.hWnd = h_wnd;
         nid.uID = ICON_ID;
         nid.uFlags = NIF_ICON | NIF_TIP | NIF_MESSAGE;
         nid.uCallbackMessage = WM_ICON;
         nid.hIcon = h_icon;
+        wcsncpy_s(nid.szTip, ARRAYSIZE(nid.szTip), L"time-devourer", _TRUNCATE);
 
         Shell_NotifyIcon(NIM_ADD, &nid);
     }

@@ -66,7 +66,7 @@ public:
     }
 
     long long distance() const {
-        return abs(static_cast<int>(this->down - this->count));
+        return std::abs(this->down - this->count);
     }
 
 

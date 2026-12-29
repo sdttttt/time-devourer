@@ -38,6 +38,7 @@ static void Exit(const HWND hwnd)
 {
     KillTimer(hwnd, DATE_TIMER_ID);
     KillTimer(hwnd, ANIMATION_TIMER_ID);
+    Tray::RemoveIcon();
     PostQuitMessage(0);
 }
 
@@ -77,7 +78,7 @@ static void updateTimerWindowFadeAnimation(const HWND hwnd, WindowDisplay& wd)
         if (wd.alpha <= 0)
         {
             wd.alpha = 0;
-            wd.fading = TRUE;
+            wd.fading = FALSE;
             KillTimer(hwnd, ANIMATION_TIMER_ID);
         }
     }
@@ -121,6 +122,10 @@ static LRESULT CALLBACK timeWndProc(
     case Tray::WM_ICON:
         {
             auto data = reinterpret_cast<TimeWindowData*>(GetWindowLongPtr(hWnd, GWLP_USERDATA));
+            if (data == nullptr)
+            {
+                break;
+            }
             auto& display = data->display;
 
             if (lParam == WM_RBUTTONUP)
@@ -139,6 +144,10 @@ static LRESULT CALLBACK timeWndProc(
     case WM_TIMER:
         {
             auto data = reinterpret_cast<TimeWindowData*>(GetWindowLongPtr(hWnd, GWLP_USERDATA));
+            if (data == nullptr)
+            {
+                break;
+            }
             auto& display = data->display;
             auto& step_down = data->step_down;
 
@@ -174,6 +183,10 @@ static LRESULT CALLBACK timeWndProc(
     case WM_LBUTTONDOWN:
         {
             auto data = reinterpret_cast<TimeWindowData*>(GetWindowLongPtr(hWnd, GWLP_USERDATA));
+            if (data == nullptr)
+            {
+                break;
+            }
             auto& pos = data->pos;
 
             // 鼠标位置
@@ -201,6 +214,10 @@ static LRESULT CALLBACK timeWndProc(
     case WM_LBUTTONUP:
         {
             auto data = reinterpret_cast<TimeWindowData*>(GetWindowLongPtr(hWnd, GWLP_USERDATA));
+            if (data == nullptr)
+            {
+                break;
+            }
             auto& pos = data->pos;
 
             if (pos.is_dragging)
@@ -215,6 +232,10 @@ static LRESULT CALLBACK timeWndProc(
     case WM_MOUSEMOVE:
         {
             auto data = reinterpret_cast<TimeWindowData*>(GetWindowLongPtr(hWnd, GWLP_USERDATA));
+            if (data == nullptr)
+            {
+                break;
+            }
             auto& pos = data->pos;
 
             if (pos.is_dragging)
@@ -232,6 +253,7 @@ static LRESULT CALLBACK timeWndProc(
                 SetWindowPos(hWnd, NULL, new_x, new_y, 0, 0,
                              SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
             }
+            break;
         }
 
     case WM_COMMAND:
@@ -263,6 +285,7 @@ static LRESULT CALLBACK timeWndProc(
                     break;
                 }
             }
+            break;
         }
 
     case WM_PAINT:
@@ -314,6 +337,15 @@ static LRESULT CALLBACK timeWndProc(
     case WM_DESTROY:
         Exit(hWnd);
         break;
+
+    case WM_NCDESTROY:
+        {
+            auto data = reinterpret_cast<TimeWindowData*>(GetWindowLongPtr(hWnd, GWLP_USERDATA));
+            delete data;
+            SetWindowLongPtr(hWnd, GWLP_USERDATA, 0);
+            break;
+        }
+
     default:
         return DefWindowProc(hWnd, message, wParam, lParam);
     }
@@ -350,7 +382,8 @@ void registerTimeClass(_In_ HINSTANCE hInstance)
 /// <returns>如果成功则返回0，如果失败则返回1。</returns>
 int CreateTimeClassAndWindow(_In_ HINSTANCE hInstance, _In_ int nCmdShow)
 {
-    WNDCLASSEX time_wcex = {sizeof(WNDCLASSEX)};
+    WNDCLASSEX time_wcex = {};
+    time_wcex.cbSize = sizeof(WNDCLASSEX);
     if (FALSE == GetClassInfoEx(hInstance, TIMER_CLASS_NAME, &time_wcex))
     {
         registerTimeClass(hInstance);

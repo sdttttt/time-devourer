@@ -9,11 +9,10 @@ static LRESULT CALLBACK settingWndProc(
     _In_ LPARAM lParam
 ) {
     PAINTSTRUCT ps;
-    HDC hdc;
 
     switch (message) {
         case WM_PAINT: {
-            hdc = BeginPaint(hWnd, &ps);
+            BeginPaint(hWnd, &ps);
 
             EndPaint(hWnd, &ps);
             break;
@@ -64,7 +63,8 @@ static void registerSettingClass(_In_ const HINSTANCE hInstance) {
 /// <param name="nCmdShow">窗口显示方式的标志。</param>
 /// <returns>如果成功则返回 0，失败则返回 1。</returns>
 int CreateSettingClassAndWindow(_In_ HINSTANCE hInstance, _In_ const int nCmdShow) {
-    WNDCLASSEX setting_wcex = {sizeof(WNDCLASSEX)};
+    WNDCLASSEX setting_wcex = {};
+    setting_wcex.cbSize = sizeof(WNDCLASSEX);
     if (FALSE == GetClassInfoEx(hInstance, TEST_CLASS_NAME, &setting_wcex)) {
         registerSettingClass(hInstance);
     }

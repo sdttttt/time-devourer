@@ -41,7 +41,7 @@ pub fn build(b: *std.Build) void {
             "time_window.cpp",
             "tray.cpp",
         },
-        .flags = &.{"-std=c++17"},
+        .flags = &.{ "-std=c++17", "-Wall", "-Wextra", "-Wimplicit-fallthrough" },
     });
 
     mod.addWin32ResourceFile(.{
