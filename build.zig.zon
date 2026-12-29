@@ -18,6 +18,7 @@
         "resource.h",
         "setting_window.cpp",
         "setting_window.h",
+        "step_countdown.h",
         "test_window.cpp",
         "test_window.h",
         "time_window.cpp",
@@ -25,6 +26,8 @@
         "timer.rc",
         "tray.cpp",
         "tray.h",
+        "window_animation.cpp",
+        "window_animation.h",
         "README.md",
     },
 }

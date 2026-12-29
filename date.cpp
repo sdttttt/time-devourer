@@ -26,22 +26,6 @@ namespace Date {
     }
 
 
-    std::chrono::hours CurrTimeHour() {
-        const auto tm = currTM();
-
-        return std::chrono::hours(tm.tm_hour);
-    }
-
-    std::chrono::minutes CurrTimeMin() {
-        const auto tm = currTM();
-        return std::chrono::minutes(tm.tm_min);
-    }
-
-    std::chrono::seconds CurrTimeSec() {
-        const auto tm = currTM();
-        return std::chrono::seconds(tm.tm_sec);
-    }
-
     // 和下一个整点的距离:秒
     std::chrono::seconds NextHourDistance() {
         struct tm tm = currTM();

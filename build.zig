@@ -40,6 +40,7 @@ pub fn build(b: *std.Build) void {
             "test_window.cpp",
             "time_window.cpp",
             "tray.cpp",
+            "window_animation.cpp",
         },
         .flags = &.{ "-std=c++17", "-Wall", "-Wextra", "-Wimplicit-fallthrough" },
     });

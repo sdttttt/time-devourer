@@ -1,6 +1,5 @@
 
 #include <windows.h>
-#include <gdiplus.h>
 #include <algorithm>
 #include <array>
 #include "gdi_obj.h"
@@ -12,7 +11,6 @@
 /// </summary>
 namespace DigitalFont {
     using namespace IGDI;
-    using namespace Gdiplus;
 
     // 标准七段数码管段索引（0-6）
     enum class SegmentIndex {
@@ -62,42 +60,6 @@ namespace DigitalFont {
 
         SelectObject(hdc, oldBrush);
         SelectObject(hdc, oldPen);
-    }
-
-    /// <summary>
-    /// 绘制一个数字
-    /// </summary>
-    /// <param name="hdc"></param>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    /// <param name="digit"></param>
-    void DrawDigit(HDC hdc, int x, int y, int digit) {
-        if (digit < 0 || digit > 9) return;
-
-        const auto &segments = DigitSegments[digit];
-
-        constexpr int w = SEG_WIDTH;
-        constexpr int l = SEG_LENGTH;
-
-        const auto draw_segent = [&](int seg_x, int seg_y, int width, int height) -> void {
-            drawSegment(hdc, seg_x, seg_y, width, height, FALSE);
-        };
-
-        const auto has_top = std::find(segments.begin(), segments.end(), SI::TOP) != segments.end();
-        const auto has_bottom = std::find(segments.begin(), segments.end(), SI::BOTTOM) != segments.end();
-        const auto has_middle = std::find(segments.begin(), segments.end(), SI::MIDDLE) != segments.end();
-        const auto has_left_up = std::find(segments.begin(), segments.end(), SI::LEFT_UP) != segments.end();
-        const auto has_right_up = std::find(segments.begin(), segments.end(), SI::RIGHT_UP) != segments.end();
-        const auto has_left_down = std::find(segments.begin(), segments.end(), SI::LEFT_DOWN) != segments.end();
-        const auto has_right_down = std::find(segments.begin(), segments.end(), SI::RIGHT_DOWN) != segments.end();
-
-        if (has_top) draw_segent(x + w, y, l, w);
-        if (has_bottom) draw_segent(x + w, y + 2 * (l + w), l, w);
-        if (has_middle) draw_segent(x + w, y + (l + w), l, w);
-        if (has_left_up) draw_segent(x, y + w, w, l);
-        if (has_left_down) draw_segent(x, y + l + 2 * w, w, l);
-        if (has_right_up) draw_segent(x + w + l, y + w, w, l);
-        if (has_right_down) draw_segent(x + w + l, y + l + 2 * w, w, l);
     }
 
     /// <summary>

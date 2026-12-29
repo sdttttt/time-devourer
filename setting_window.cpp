@@ -48,7 +48,7 @@ static void registerSettingClass(_In_ const HINSTANCE hInstance) {
     setting_wcex.hCursor = LoadCursor(NULL, IDC_ARROW);
     setting_wcex.hbrBackground = (HBRUSH) (COLOR_WINDOW + 1);
     setting_wcex.lpszMenuName = NULL;
-    setting_wcex.lpszClassName = TEST_CLASS_NAME;
+    setting_wcex.lpszClassName = SettingWindow::SETTING_CLASS_NAME;
     setting_wcex.hIconSm = LoadIcon(setting_wcex.hInstance, MAKEINTRESOURCE(IDI_ICON));
 
 
@@ -65,17 +65,17 @@ static void registerSettingClass(_In_ const HINSTANCE hInstance) {
 int CreateSettingClassAndWindow(_In_ HINSTANCE hInstance, _In_ const int nCmdShow) {
     WNDCLASSEX setting_wcex = {};
     setting_wcex.cbSize = sizeof(WNDCLASSEX);
-    if (FALSE == GetClassInfoEx(hInstance, TEST_CLASS_NAME, &setting_wcex)) {
+    if (FALSE == GetClassInfoEx(hInstance, SettingWindow::SETTING_CLASS_NAME, &setting_wcex)) {
         registerSettingClass(hInstance);
     }
 
     const HWND setting_hwnd = CreateWindowEx(
         0,
-        TEST_CLASS_NAME,
-        TEST_WINDOW_TITLE,
+        SettingWindow::SETTING_CLASS_NAME,
+        SettingWindow::SETTING_WINDOW_TITLE,
         WS_OVERLAPPEDWINDOW,
         CW_USEDEFAULT, CW_USEDEFAULT,
-        TEST_WINDOW_WIDTH, TEST_WINDOW_HEIGHT,
+        SettingWindow::SETTING_WINDOW_WIDTH, SettingWindow::SETTING_WINDOW_HEIGHT,
         nullptr,
         nullptr,
         hInstance,
